@@ -1,0 +1,49 @@
+MIT License
+
+Copyright (c) 2026 Greengoblin007 and Bola de Fuego contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+The MIT license above covers the source code only. It does NOT cover:
+
+- The card illustrations (web/datos/estilo0.*.jpg), from the original 1986
+  Milton Bradley game. They belong to their owners and may not be reused.
+
+- The 3D models, packed together in web/datos/malla-*.bin and seen in the
+  pictures of the island (web/fondo.webp, web/movil.webp, web/compartir.jpg,
+  web/datos/estilo3.*.jpg, web/datos/reverso.*.jpg, fuente/reverso.jpg and
+  capturas/):
+    * Island terrain: "Fireball Island Board Scan" by brimstone326, CC BY-SA.
+      https://www.printables.com/model/1697327-fireball-island-board-scan
+    * Player figures: "Fireball Island Replacement Figure" by EPrinter123,
+      based on squar3d's figure, CC BY-SA.
+      https://www.thingiverse.com/thing:7128585
+    * Demon head, bridges and jewel holder: "Fireball Island 1986 Bridges,
+      Token holder, and Vulkar Head" by B1inkfish, CC BY-NC (non-commercial).
+      https://www.thingiverse.com/thing:3891197
+
+- The Nunito and Bungee fonts (web/letra/ and web/datos/estilo2.*.woff2),
+  under the SIL Open Font License 1.1.
+
+- The banners of other sites (web/enlaces/).
+
+"Fireball Island" is a trademark of its owners. This is an unofficial,
+non-profit fan project, not affiliated with or endorsed by them.

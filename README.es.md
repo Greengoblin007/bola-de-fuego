@@ -80,13 +80,13 @@ La carpeta `data/` guarda las partidas en curso y las llaves de los jugadores: n
 | Tipografía [Nunito](https://github.com/googlefonts/nunito) | Vernon Adams y colaboradores | [SIL OFL 1.1](https://openfontlicense.org) |
 | Tipografía [Bungee](https://github.com/djrrb/Bungee) | David Jonathan Ross | [SIL OFL 1.1](https://openfontlicense.org) |
 | Biblioteca [ws](https://github.com/websockets/ws) | Einar Otto Stangvik y colaboradores | MIT |
-| Rótulo, reverso de las cartas, sonido, música y código | Este proyecto, hecho con [Claude Code](https://claude.com/claude-code) | Ver abajo |
+| Rótulo, reverso de las cartas, sonido, música y código | Este proyecto, hecho con [Claude Code](https://claude.com/claude-code) | Código: [MIT](LICENSE) |
 
 **Cambios en los modelos 3D.** El relieve está enderezado, simplificado y pintado de nuevo. Las figuras, simplificadas y coloreadas. El demonio, los puentes y el portajoyas, coloreados y ajustados de tamaño, y el demonio además animado.
 
 ## Licencia
 
-El código aún no tiene una licencia elegida. Las piezas de arriba conservan la suya en cualquier caso:
+El **código** tiene [licencia MIT](LICENSE). Las piezas de otras personas conservan la suya:
 
 - El relieve y las figuras son «compartir igual»: si los adaptas, comparte el resultado con la misma licencia.
 - El demonio, los puentes y el portajoyas son **solo para uso no comercial**, así que el juego entero no se puede vender ni llevar publicidad.

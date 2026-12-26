@@ -70,13 +70,13 @@ Games in progress are kept in `data/`, which holds the players' keys and must ne
 | [Nunito](https://github.com/googlefonts/nunito) typeface | Vernon Adams and contributors | [SIL OFL 1.1](https://openfontlicense.org) |
 | [Bungee](https://github.com/djrrb/Bungee) typeface | David Jonathan Ross | [SIL OFL 1.1](https://openfontlicense.org) |
 | [ws](https://github.com/websockets/ws) library | Einar Otto Stangvik and contributors | MIT |
-| Logo, card back, sound, music and game code | This project, made with [Claude Code](https://claude.com/claude-code) | See below |
+| Logo, card back, sound, music and game code | This project, made with [Claude Code](https://claude.com/claude-code) | Code: [MIT](LICENSE) |
 
 **Changes made to the 3D models.** The terrain was straightened, simplified and repainted. The figures were simplified and coloured. The demon, bridges and jewel holder were coloured, resized and, in the demon's case, animated.
 
 ## Licence
 
-No licence has been chosen for the code yet. The pieces above keep their own licences whatever happens to the code:
+The **source code** is under the [MIT licence](LICENSE). The pieces by other people keep their own licences:
 
 - The terrain and the figures are share-alike: if you adapt them, share the result under the same licence.
 - The demon, the bridges and the jewel holder are for **non-commercial use only**, so the game as a whole cannot be sold or carry ads.
