@@ -9,7 +9,7 @@ A free, unofficial 3D browser remake of the 1986 board game *Fireball Island*. C
 - **2 to 4 players**: online in rooms, several people on one screen, or against the computer.
 - **A real 3D island** you can turn and zoom, with rolling fireballs, shaking bridges and sharks exploring the ocean.
 - **No sign-up, no ads, no cookies.** Works on desktop and mobile.
-- **Six languages**: Spanish, English, French, German, Italian and Portuguese.
+- **Six languages, six names**: *Bola de Fuego* in Spanish, *Fireball* in English, *Boule de Feu* in French, *Feuerkugel* in German, *Palla di Fuoco* in Italian and *Bola de Fogo* in Portuguese.
 - Music and sound effects synthesised live by the game.
 
 ![A game in progress](capturas/partida.jpg)

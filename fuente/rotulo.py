@@ -1,5 +1,5 @@
-# El rótulo BOLA DE FUEGO: letras dibujadas aquí, punto a punto (no es ninguna tipografía).
-#   python3 fuente/rotulo.py web/      -> web/rotulo.svg (una línea) y web/rotulo-alto.svg (dos, para el móvil)
+# El rótulo del juego en los seis idiomas: letras dibujadas aquí, punto a punto (no es ninguna tipografía).
+#   python3 fuente/rotulo.py web/      -> web/rotulo-es.svg (una línea) y web/rotulo-alto-es.svg (dos, para el móvil), etc.
 import math, random, sys
 G = {
  'B': (76, [[(0,3),(50,-2),(71,13),(68,36),(56,47),(76,60),(77,85),(57,102),(1,98),(9,50)], [(30,22),(45,20),(46,35),(30,37)], [(30,60),(49,58),(50,79),(30,79)]]),
@@ -11,7 +11,17 @@ G = {
  'U': (80, [[(-3,0),(32,-3),(28,65),(35,76),(46,76),(52,65),(49,2),(84,-3),(77,77),(56,102),(22,101),(3,78)]]),
  'G': (80, [[(20,-1),(62,-3),(82,17),(76,37),(51,39),(48,26),(35,24),(28,36),(28,67),(36,77),(50,75),(50,66),(37,64),(41,45),(84,43),(79,85),(60,102),(18,99),(-1,76),(2,21)]]),
  'O': (82, [[(20,-1),(60,-3),(83,22),(79,79),(58,102),(17,99),(-2,75),(2,21)], [(33,24),(47,23),(55,35),(53,68),(46,77),(33,76),(27,66),(28,34)]]),
+ 'I': (32, [[(-2,1),(33,-3),(29,50),(35,101),(-1,98),(5,50)]]),
+ 'R': (80, [[(-1,3),(50,-3),(75,14),(74,40),(59,56),(84,98),(51,103),(34,68),(30,68),(33,102),(-1,98),(8,50)], [(30,22),(45,20),(47,39),(30,43)]]),
+ 'P': (74, [[(-1,3),(52,-3),(77,16),(75,47),(55,67),(30,68),(33,102),(-2,98),(8,50)], [(30,22),(46,20),(48,41),(30,45)]]),
+ 'C': (74, [[(20,-1),(58,-3),(78,16),(75,40),(50,42),(47,26),(35,24),(28,36),(28,66),(36,77),(48,75),(51,61),(77,63),(75,84),(56,102),(18,99),(-1,76),(2,21)]]),
+ 'K': (80, [[(-1,1),(32,-3),(29,34),(47,-2),(83,2),(55,46),(86,99),(51,103),(29,64),(33,101),(-1,98),(7,50)]]),
+ # Donde va la bola: en lugar de una O (*), de punto de la i o dentro de la u
+ '*': (82, []),
+ 'i': (52, [[(8,47),(44,44),(39,72),(45,101),(8,98),(14,72)]]),
+ 'u': (108, [[(-3,2),(28,-3),(25,54),(38,74),(69,74),(82,54),(79,1),(111,-3),(105,76),(82,102),(26,101),(3,77)]]),
 }
+BOLA = {'*': (41, 50, 53), 'i': (26, 19, 25), 'u': (54, 30, 32)}
 R = random.Random(7)
 
 def linea(palabras, sep):
@@ -24,7 +34,7 @@ def linea(palabras, sep):
         x -= 7 * s
     return o, x
 
-def dibuja(filas, nombre, W, H, bola):
+def dibuja(filas, nombre, W, H, titulo):
     # cada fila: letras, ancho, y de arriba, alto, curva: las puntas crecen como en un cartel de aventuras
     formas, esfera, cortes = [], None, []
     for letras, ancho, y0, k, curva in filas:
@@ -33,8 +43,9 @@ def dibuja(filas, nombre, W, H, bola):
             u = (x / ancho) * 2 - 1; e = 1 + curva * u * u
             return x0 + x * k, y0 + (50 + (y - 50) * e + 7 * (1 - u * u)) * k
         for i, (x, ch, s, up) in enumerate(letras):
-            if ch == 'O' and bola and esfera is None:
-                cx, cy = w(x + 41 * s, up + 50 * s); esfera = (cx, cy, 53 * s * k); continue
+            if ch in BOLA:
+                bx, by, br = BOLA[ch]; esfera = (*w(x + bx * s, up + by * s), br * s * k)
+                if ch == '*': continue
             d = ''
             for c in G[ch][1]:
                 p = []
@@ -70,7 +81,7 @@ def dibuja(filas, nombre, W, H, bola):
         a, b = f[2] - 16 * f[3], f[2] + 122 * f[3]
         grads += f'<linearGradient id="f{n}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{a:.0f}" y2="{b:.0f}"><stop offset=".04" stop-color="#fff6b8"/><stop offset=".34" stop-color="#ffd52e"/><stop offset=".62" stop-color="#ff8a12"/><stop offset=".96" stop-color="#e02a10"/></linearGradient>'
         letras += f'<path fill="url(#f{n})" fill-rule="evenodd" d="{"".join(formas[ini:fin])}"/>'; ini = fin
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Bola de Fuego"><defs>{grads}
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{titulo}"><defs>{grads}
 <radialGradient id="b" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#d8330f"/><stop offset=".55" stop-color="#9c1a0c"/><stop offset="1" stop-color="#4d0806"/></radialGradient>
 <linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8320f"/><stop offset=".6" stop-color="#ff8a12"/><stop offset="1" stop-color="#ffd52e"/></linearGradient>
 <path id="l" fill-rule="evenodd" stroke-linejoin="round" d="{todo}"/><clipPath id="c"><use href="#l" clip-rule="evenodd"/></clipPath></defs>
@@ -85,8 +96,18 @@ def dibuja(filas, nombre, W, H, bola):
 </svg>'''
     open(nombre, 'w').write(svg)
 
+NOMBRES = { # título, primera línea y segunda (en minúscula, la palabra pequeña)
+ 'es': ('Bola de Fuego', 'B*LA de', 'FUEGO'), 'en': ('Fireball', 'FiRE', 'BALL'), 'fr': ('Boule de Feu', 'B*ULE de', 'FEU'),
+ 'de': ('Feuerkugel', 'FEuER', 'KUGEL'), 'it': ('Palla di Fuoco', 'PALLA di', 'FU*CO'), 'pt': ('Bola de Fogo', 'B*LA de', 'FOGO'),
+}
 o = sys.argv[1]
-l, a = linea([('BOLA', 1, 0), ('DE', .5, 30), ('FUEGO', 1, 0)], 24)
-dibuja([(l, a, 52, 1.5, .24)], o + '/rotulo.svg', 1370, 262, True)
-l1, a1 = linea([('BOLA', 1, 0), ('DE', .5, 48)], 16); l2, a2 = linea([('FUEGO', 1, 0)], 0)
-dibuja([(l1, a1, 54, 1.4, .12), (l2, a2, 222, 1.62, .16)], o + '/rotulo-alto.svg', 700, 430, True)
+def trozos(texto, baja):
+    return [(p.upper(), .5, baja) if p.islower() else (p, 1, 0) for p in texto.split()]
+for id, (titulo, uno, dos) in NOMBRES.items():
+    # una línea: FIREBALL y FEUERKUGEL son una sola palabra; el alto es siempre el mismo y el ancho, el que haga falta
+    l, a = linea(trozos(uno + (' ' if ' ' in uno else '') + dos, 30), 24)
+    k = min(1.5, 1300 / a); W = 1370 if id == 'es' else round(a * k + 70)
+    dibuja([(l, a, 127 - 50 * k, k, .24)], f'{o}/rotulo-{id}.svg', W, 262, titulo)
+    l1, a1 = linea(trozos(uno, 48), 16); l2, a2 = linea(trozos(dos, 48), 0)
+    k1, k2 = min(1.4 if ' ' in uno else 1.5, 666 / a1), min(1.62, 666 / a2)
+    dibuja([(l1, a1, 124 - 50 * k1, k1, .12), (l2, a2, 303 - 50 * k2, k2, .16)], f'{o}/rotulo-alto-{id}.svg', 700, 430, titulo)

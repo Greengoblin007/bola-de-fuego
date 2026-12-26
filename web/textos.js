@@ -2,7 +2,8 @@
 export const IDIOMAS = { es: 'Español', en: 'English', fr: 'Français', de: 'Deutsch', it: 'Italiano', pt: 'Português' };
 const CLAVES = Object.keys(IDIOMAS);
 const T = {
-  descripcion: ['Bola de Fuego: roba la joya del volcán y llega al muelle antes que nadie. Juego de mesa en 3D para el navegador, online con amigos o contra el ordenador. Gratis y sin registro.', 'Bola de Fuego: steal the volcano’s jewel and reach the dock first. A 3D board game in your browser, online with friends or against the computer. Free, no sign-up.', 'Bola de Fuego : vole le joyau du volcan et atteins le quai avant tout le monde. Un jeu de plateau en 3D dans le navigateur, en ligne ou contre l’ordinateur. Gratuit, sans inscription.', 'Bola de Fuego: Stiehl das Juwel des Vulkans und erreiche als Erster den Steg. 3D-Brettspiel im Browser, online mit Freunden oder gegen den Computer. Kostenlos, ohne Anmeldung.', 'Bola de Fuego: ruba il gioiello del vulcano e arriva al molo prima di tutti. Gioco da tavolo in 3D nel browser, online con gli amici o contro il computer. Gratis e senza registrazione.', 'Bola de Fuego: rouba a joia do vulcão e chega ao cais antes de todos. Jogo de tabuleiro em 3D no navegador, online com amigos ou contra o computador. Grátis e sem registo.'],
+  juego: ['Bola de Fuego', 'Fireball', 'Boule de Feu', 'Feuerkugel', 'Palla di Fuoco', 'Bola de Fogo'],
+  descripcion: ['Bola de Fuego: roba la joya del volcán y llega al muelle antes que nadie. Juego de mesa en 3D para el navegador, online con amigos o contra el ordenador. Gratis y sin registro.', 'Fireball: steal the volcano’s jewel and reach the dock first. A 3D board game in your browser, online with friends or against the computer. Free, no sign-up.', 'Boule de Feu : vole le joyau du volcan et atteins le quai avant tout le monde. Un jeu de plateau en 3D dans le navigateur, en ligne ou contre l’ordinateur. Gratuit, sans inscription.', 'Feuerkugel: Stiehl das Juwel des Vulkans und erreiche als Erster den Steg. 3D-Brettspiel im Browser, online mit Freunden oder gegen den Computer. Kostenlos, ohne Anmeldung.', 'Palla di Fuoco: ruba il gioiello del vulcano e arriva al molo prima di tutti. Gioco da tavolo in 3D nel browser, online con gli amici o contro il computer. Gratis e senza registrazione.', 'Bola de Fogo: rouba a joia do vulcão e chega ao cais antes de todos. Jogo de tabuleiro em 3D no navegador, online com amigos ou contra o computador. Grátis e sem registo.'],
   lema: ['Roba la joya del volcán y llega al muelle antes que nadie.', 'Steal the volcano’s jewel and reach the dock before anyone else.', 'Vole le joyau du volcan et atteins le quai avant tout le monde.', 'Stiehl das Juwel des Vulkans und sei als Erster am Steg.', 'Ruba il gioiello del vulcano e arriva al molo prima di tutti.', 'Rouba a joia do vulcão e chega ao cais antes de todos.'],
   nombre: ['Tu nombre', 'Your name', 'Ton nom', 'Dein Name', 'Il tuo nome', 'O teu nome'],
   sinNombre: ['Explorador', 'Explorer', 'Explorateur', 'Entdecker', 'Esploratore', 'Explorador'],
@@ -50,7 +51,7 @@ const T = {
   reglas: ['Reglas', 'Rules', 'Règles', 'Regeln', 'Regole', 'Regras'],
   creditos: ['Créditos', 'Credits', 'Crédits', 'Mitwirkende', 'Crediti', 'Créditos'],
   compartirWeb: ['Compartir', 'Share', 'Partager', 'Teilen', 'Condividi', 'Partilhar'],
-  invitacionWeb: ['¿Echamos una partida a Bola de Fuego? Gratis y en el navegador.', 'Fancy a game of Bola de Fuego? Free, in your browser.', 'Une partie de Bola de Fuego ? Gratuit, dans le navigateur.', 'Lust auf eine Runde Bola de Fuego? Kostenlos im Browser.', 'Una partita a Bola de Fuego? Gratis, nel browser.', 'Vamos jogar Bola de Fuego? Grátis e no navegador.'],
+  invitacionWeb: ['¿Echamos una partida a Bola de Fuego? Gratis y en el navegador.', 'Fancy a game of Fireball? Free, in your browser.', 'Une partie de Boule de Feu ? Gratuit, dans le navigateur.', 'Lust auf eine Runde Feuerkugel? Kostenlos im Browser.', 'Una partita a Palla di Fuoco? Gratis, nel browser.', 'Vamos jogar Bola de Fogo? Grátis e no navegador.'],
   privacidad: ['Privacidad', 'Privacy', 'Confidentialité', 'Datenschutz', 'Privacy', 'Privacidade'],
   webs: ['Webs amigas', 'Friend sites', 'Sites amis', 'Freunde im Netz', 'Siti amici', 'Sites amigos'],
   webHotel: ['Hotel: el juego de mesa de hoteles, online y gratis', 'Hotel: the hotel board game, online and free', 'Hotel : le jeu de plateau des hôtels, en ligne et gratuit', 'Hotel: das Brettspiel um Hotels, online und kostenlos', 'Hotel: il gioco da tavolo degli hotel, online e gratis', 'Hotel: o jogo de tabuleiro dos hotéis, online e grátis'],
@@ -95,6 +96,7 @@ export const idioma = () => actual;
 export const t = (k, ...v) => { const x = T[k][CLAVES.indexOf(actual)]; return typeof x === 'string' ? x.replace(/\{(\d)\}/g, (_, i) => v[i]) : x; };
 export function traducir() {
   document.documentElement.lang = actual;
+  document.title = t('juego');
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
   for (const a of ['placeholder', 'aria-label', 'alt']) for (const e of document.querySelectorAll(`[data-t-${a}]`)) e.setAttribute(a, t(e.getAttribute(`data-t-${a}`)));
   document.querySelector('meta[name=description]').content = t('descripcion');

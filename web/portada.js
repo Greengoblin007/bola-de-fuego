@@ -14,6 +14,9 @@ const ficha = (i) => { const e = crea('span', { className: 'ficha' }); e.style.s
 $('#idioma').append(...Object.entries(IDIOMAS).map(([v, n]) => new Option(n, v)));
 function rotular() {
   traducir();
+  $('h1 source').srcset = `rotulo-alto-${idioma()}.svg`;
+  $('h1 img').src = `rotulo-${idioma()}.svg`;
+  $('h1 img').alt = t('juego');
   $('#idioma').value = idioma();
   $('.idioma b').textContent = idioma().toUpperCase();
   $('#nombre').placeholder = t('sinNombre');
@@ -151,7 +154,7 @@ $('#menos-bot').addEventListener('click', () => mandar({ t: 'bot', poner: false 
 $('#empezar').addEventListener('click', () => mandar({ t: 'empezar' }));
 $('#salir').addEventListener('click', () => mandar({ t: 'salir' }));
 async function pasar(enlace, texto, boton, clave) {
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Bola de Fuego', text: texto, url: enlace }); } catch {} return; }
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: t('juego'), text: texto, url: enlace }); } catch {} return; }
   try { await navigator.clipboard.writeText(enlace); boton.textContent = t('copiado'); setTimeout(() => { boton.textContent = t(clave); }, 1800); } catch { avisar(enlace, true); }
 }
 $('#copiar').addEventListener('click', () => pasar(`${location.origin}/?sala=${vista.codigo}`, t('invitacionWeb'), $('#copiar'), 'copiar'));

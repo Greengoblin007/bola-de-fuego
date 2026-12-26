@@ -22,7 +22,7 @@ button,input,select{font:inherit;color:inherit}
 #portada{min-height:100vh;min-height:100dvh;max-width:1360px;margin:auto;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,44px) 0;display:grid;grid-template:"rotulo panel" auto ". panel" 1fr "pie pie" auto/minmax(0,1fr) 372px;column-gap:clamp(20px,4vw,60px)}
 header{grid-area:rotulo;color:#fff}
 h1{line-height:0}
-h1 img{width:min(100%,820px);height:auto;animation:cae .7s var(--sale) both}
+h1 img{width:min(100%,820px);aspect-ratio:1370/262;object-fit:contain;object-position:0 50%;color:#0000;animation:cae .7s var(--sale) both}
 @keyframes cae{from{opacity:0;transform:translateY(-26px) scale(.94)}}
 header p{font-size:clamp(17px,1.7vw,22px);font-weight:800;margin:4px 0 0 12px;text-shadow:0 1px 2px #05303c,0 2px 12px #05303c;animation:cae .7s .12s var(--sale) both}
 main{grid-area:panel;align-self:center}
@@ -111,7 +111,7 @@ footer{grid-area:pie;display:flex;align-items:center;justify-content:space-betwe
   .fondo::after{content:"";position:absolute;inset:112vw 0 0;background:linear-gradient(#0b7f9600,#0b7f96 25vw)}
   #portada{grid-template:"rotulo" auto "panel" 1fr "pie" auto/minmax(0,1fr);justify-items:center;padding-inline:14px}
   header{text-align:center}
-  h1 img{width:min(66vw,330px)}
+  h1 img{width:min(66vw,330px);aspect-ratio:700/430;object-position:50%}
   header p{margin:2px 0 0;font-size:16px;text-wrap:balance}
   main{width:min(100%,430px);align-self:start;margin-top:66vw}
   .fondo,.fondo::after{position:absolute}

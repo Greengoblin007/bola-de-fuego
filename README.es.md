@@ -4,15 +4,15 @@
 
 Versión en 3D para el navegador, gratuita y no oficial, del juego de mesa *Fireball Island* (1986). Sube al volcán, coge la joya y corre al muelle mientras tus rivales te lanzan bolas de fuego.
 
-![Portada, con la isla vista desde el aire](capturas/portada.jpg)
+![Portada, con la isla vista desde el aire](capturas/portada-es.jpg)
 
 - **De 2 a 4 jugadores**: online por salas, varios en la misma pantalla o contra el ordenador.
 - **Una isla en 3D** que puedes girar y acercar, con bolas de fuego que ruedan, puentes que se tambalean y tiburones que exploran el océano.
 - **Sin registro, sin publicidad y sin cookies.** En ordenador y en móvil.
-- **Seis idiomas**: español, inglés, francés, alemán, italiano y portugués.
+- **Seis idiomas, seis nombres**: *Bola de Fuego* en español, *Fireball* en inglés, *Boule de Feu* en francés, *Feuerkugel* en alemán, *Palla di Fuoco* en italiano y *Bola de Fogo* en portugués.
 - Música y efectos que toca el propio juego.
 
-![Una partida en marcha](capturas/partida.jpg)
+![Una partida en marcha](capturas/partida-es.jpg)
 
 > Es un proyecto personal de aficionados, sin ánimo de lucro. No está afiliado, aprobado ni patrocinado por Milton Bradley, Hasbro ni ningún otro titular de derechos. *Fireball Island* es una marca de sus propietarios.
 

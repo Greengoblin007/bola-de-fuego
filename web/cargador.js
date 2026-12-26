@@ -1,5 +1,18 @@
 // Baja la isla (mallas y rutas) enseñando el progreso y después arranca el juego.
 const DATOS = {};
+// El nombre y el rótulo, en el idioma de la partida; el reverso de las cartas lo elige juego.css
+(() => {
+  const juego = { es: 'Bola de Fuego', en: 'Fireball', fr: 'Boule de Feu', de: 'Feuerkugel', it: 'Palla di Fuoco', pt: 'Bola de Fogo' };
+  let idi = null;
+  try { idi = localStorage.getItem('fireball-isla-1-idioma'); } catch {}
+  if (!juego[idi]) idi = (navigator.languages ?? []).map((l) => l.slice(0, 2).toLowerCase()).find((l) => juego[l]) ?? 'en';
+  const nombrar = (l) => { document.documentElement.lang = l; document.title = juego[l]; };
+  nombrar(idi);
+  const rotulo = document.querySelector('#carga img');
+  rotulo.src = `rotulo-${idi}.svg`;
+  rotulo.alt = juego[idi];
+  document.addEventListener('change', (e) => { if (e.target.id === 'idi') nombrar(e.target.value); });
+})();
 (async () => {
   const yo = document.querySelector('script[data-js]'), caja = document.getElementById('carga'), barra = caja.querySelector('s'), texto = caja.querySelector('span');
   const lista = yo.dataset.bins.split(' ').map((x) => x.split(':')), total = lista.reduce((s, [, n]) => s + +n, 0);

@@ -29,7 +29,7 @@ The MIT license above covers the source code only. It does NOT cover:
 
 - The 3D models, packed together in web/datos/malla-*.bin and seen in the
   pictures of the island (web/fondo.webp, web/movil.webp, web/compartir.jpg,
-  web/datos/estilo3.*.jpg, web/datos/reverso.*.jpg, fuente/reverso.jpg and
+  web/datos/estilo3.*.jpg, web/datos/reverso-*.jpg, fuente/reverso-*.jpg and
   capturas/):
     * Island terrain: "Fireball Island Board Scan" by brimstone326, CC BY-SA.
       https://www.printables.com/model/1697327-fireball-island-board-scan
