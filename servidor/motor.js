@@ -25,6 +25,8 @@ function arranca(){}
 function aviso(){}
 function boom(){}
 function creak(){}
+// El reloj de la partida se para mientras no hay nadie conectado
+function corre(){const n=performance.now(),d=n-cronoT;cronoT=n;if(won<0&&!leyendo)crono+=d;return crono}
 // También sin ningún ordenador en la mesa: es quien sigue cuando nadie quiere anular ni repetir
 function bots(){clearTimeout(botT);if(leyendo||won>=0)return;const a=think(),id=gen,ph=phase;if(a)botT=setTimeout(()=>{if(id==gen&&ph==phase)a[1]()},a[0])}
 function snd(n,l){emite('snd',[n,l||0])}
@@ -48,7 +50,7 @@ function pasa(j){if(!decide().includes(j))return;pas.add(j);if(phase=='react'&&!
 return{
 nueva(k,c,nombres){cpu=c;NOMB=nombres;nueva(k)},
 carga(c,nombres){const ok=load();if(ok){NOMB=nombres;cpu=c;panel()}return ok},
-pausa(b){if(leyendo!==b){leyendo=b;panel()}},
+pausa(b){if(leyendo!==b){corre();leyendo=b;panel()}},
 asiento(j,b){cpu[j]=b;if(phase=='react'&&ask&&!ask.fake&&!decide().length)ask.hum=false;panel()},
 decide,
 get acabada(){return won>=0},
@@ -66,7 +68,7 @@ case'resp':if(phase!='react')return;if(ask.fake){if(j==ask.by)askR(m.v?1:0)}else
 case'carta':{const x=men[j].hand.indexOf(m.c);if(x<0||why(j,m.c))return;let a;if(kind(m.c)[0]=='roba'){const o=prey(j);a=o.includes(m.a)?m.a:o[0]}card(j,x,a)}}},
 /** Lo que puede ver el jugador j: las manos ajenas, solo cuántas cartas son. */
 foto(j,visto){const nuevas=visto==null?acta.length:Math.min(acta.length,lver-visto);
-return{ver:lver,todo:visto==null,acta:nuevas?acta.slice(-nuevas):[],turn,phase,die,msg,gem,gat,bonus,extra,dbl,again,back,rv,src,left,shooter,won,ini,tras,tseq,deck:deck.length,pile:pile.length,aims:phase=='aim'?aims.map(r=>r.k):[],
+return{ver:lver,crono:Math.round(corre()),todo:visto==null,acta:nuevas?acta.slice(-nuevas):[],turn,phase,die,msg,gem,gat,bonus,extra,dbl,again,back,rv,src,left,shooter,won,ini,tras,tseq,deck:deck.length,pile:pile.length,aims:phase=='aim'?aims.map(r=>r.k):[],
 ask:ask?{by:ask.by,to:ask.to,c:ask.c,t:ask.t,fake:ask.fake,dead:ask.dead,hum:phase=='react'&&!ask.fake&&puedenAnular().includes(j)}:null,paso:phase=='repe'&&pas.has(j),
 men:men.map((m,i)=>({n:m.n,on:m.on,tk:m.tk,tr:m.tr,down:m.down,hand:i==j?m.hand:m.hand.length}))}}};`;
 

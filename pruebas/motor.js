@@ -76,3 +76,26 @@ test('una persona que no hace nada: el tiempo juega por ella', async () => {
   assert.ok(m.acabada, m.momento);
   m.parar();
 });
+test('el reloj de la partida: se para en pausa, sobrevive a un reinicio y empieza de cero en otra', async () => {
+  const guardado = { texto: null }, nuevo = () => crearMotor({ velocidad: 400, guardado, emite() {}, cambia() {} });
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms)), crono = () => m.foto(0, null).crono;
+  let m = nuevo();
+  m.nueva(2, [false, false, true, true], ['', '', '', '']);
+  const fin = Date.now() + 10_000; // hasta que haya algo guardado
+  while (m.foto(0, null).phase !== 'roll' && Date.now() < fin) { for (const j of [0, 1]) m.orden(j, { t: 'tirar' }); await espera(5); }
+  await espera(120);
+  assert.ok(crono() >= 120);
+  m.pausa(true);
+  const parado = crono();
+  await espera(120);
+  assert.equal(crono(), parado);
+  m.parar();
+  m = nuevo();
+  assert.ok(m.carga([false, false, true, true], ['', '', '', '']));
+  m.pausa(true);
+  assert.ok(crono() >= parado && crono() < parado + 100, `${parado} → ${crono()}`);
+  m.pausa(false);
+  m.nueva(2, [false, false, true, true], ['', '', '', '']);
+  assert.ok(crono() < 100);
+  m.parar();
+});
