@@ -10,6 +10,7 @@ Versión en 3D para el navegador, gratuita y no oficial, del juego de mesa *Fire
 - **Una isla en 3D** que puedes girar y acercar, con bolas de fuego que ruedan, puentes que se tambalean y tiburones que exploran el océano.
 - **Sin registro, sin publicidad y sin cookies.** En ordenador y en móvil.
 - **Seis idiomas, seis nombres**: *Bola de Fuego* en español, *Fireball* en inglés, *Boule de Feu* en francés, *Feuerkugel* en alemán, *Palla di Fuoco* en italiano y *Bola de Fogo* en portugués.
+- **Consejos para principiantes** que señalan el sitio justo la primera vez que hace falta. Se activan y desactivan en las reglas.
 - Música y efectos que toca el propio juego.
 
 ![Una partida en marcha](capturas/partida-es.jpg)
