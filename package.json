@@ -1,0 +1,13 @@
+{
+  "name": "bola-de-fuego",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor/servidor.js",
+    "test": "node --test --test-force-exit --test-timeout=60000 pruebas/*.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}

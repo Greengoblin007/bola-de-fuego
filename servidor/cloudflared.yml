@@ -1,0 +1,3 @@
+# Vacío a propósito: las rutas del túnel se configuran en el panel de Cloudflare. Así cloudflared
+# no lee ~/.cloudflared/config.yml, que es del túnel de otro proyecto de esta máquina.
+{}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bola de Fuego</title>
+<meta name="description" content="Bola de Fuego: roba la joya del volcán y llega al muelle antes que nadie. Juego de mesa en 3D para el navegador, online con amigos o contra el ordenador. Gratis y sin registro.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7f96">
+<!--dominio-->
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="letra/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portada.css">
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<div class="ascuas" aria-hidden="true"></div>
+<div id="portada">
+  <header>
+    <h1><picture><source media="(max-width: 899px)" srcset="rotulo-alto.svg" width="700" height="430"><img src="rotulo.svg" width="1370" height="262" alt="Bola de Fuego"></picture></h1>
+    <p data-t="lema">Roba la joya del volcán y llega al muelle antes que nadie.</p>
+  </header>
+  <main>
+    <section class="panel" id="entrada" aria-label="Jugar">
+      <p id="invitacion" class="destacado" hidden></p>
+      <div class="cabeza">
+        <label for="nombre" data-t="nombre">Tu nombre</label>
+        <span class="idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C6.5 8.5 6.5 15.5 12 21C17.5 15.5 17.5 8.5 12 3"/></svg><b aria-hidden="true"></b><select id="idioma" aria-label="Idioma · Language"></select></span>
+      </div>
+      <input id="nombre" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <div id="aceptar" hidden>
+        <button class="boton" type="button" data-ir="aceptar" data-t="entrar"></button>
+        <button class="boton claro" type="button" data-ir="otra" data-t="otraCosa"></button>
+      </div>
+      <div id="modos">
+        <button class="boton" type="button" data-ir="ya" data-t="ya"></button>
+        <button class="boton claro" type="button" id="local" aria-haspopup="dialog" data-t="local"></button>
+        <button class="boton claro" type="button" id="seguir" hidden data-t="seguir"></button>
+        <h2 data-t="online"></h2>
+        <button class="boton claro" type="button" id="volver" hidden></button>
+        <button class="boton" type="button" data-ir="rapida" data-t="rapida"></button>
+        <button class="boton claro" type="button" data-ir="crear" data-t="crear"></button>
+        <form id="con-codigo"><input id="codigo" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" data-t-placeholder="codigo" data-t-aria-label="codigo"><button class="boton claro" data-t="unirse"></button></form>
+        <div id="ahora"></div>
+      </div>
+    </section>
+    <section class="panel" id="sala" hidden aria-live="polite">
+      <h2 id="sala-titulo"></h2>
+      <p class="codigo" id="sala-codigo"></p>
+      <button class="boton claro" type="button" id="copiar" data-t="copiar"></button>
+      <ol id="plazas"></ol>
+      <div class="fila" id="de-anfitrion"><button class="boton claro" type="button" id="menos-bot" data-t="menosBot"></button><button class="boton claro" type="button" id="mas-bot" data-t="masBot"></button></div>
+      <button class="boton" type="button" id="empezar" data-t="empezar"></button>
+      <p class="nota" id="sala-nota"></p>
+      <button class="boton claro" type="button" id="salir" data-t="salir"></button>
+    </section>
+  </main>
+  <footer>
+    <div class="pie">
+      <p>© <span id="ano"></span> · <span data-t="pie"></span></p>
+      <nav>
+        <button type="button" data-hoja="reglas" data-t="reglas"></button>
+        <button type="button" data-hoja="creditos" data-t="creditos"></button>
+        <button type="button" id="compartir" data-t="compartirWeb"></button>
+        <button type="button" data-hoja="privacidad" data-t="privacidad"></button>
+      </nav>
+    </div>
+    <div class="webs">
+      <p data-t="webs"></p>
+      <a href="https://hotel-boardgame.net/" target="_blank" rel="noopener"><img src="enlaces/hotel-234x60.png" srcset="enlaces/hotel-234x60@2x.png 2x" width="234" height="60" data-t-alt="webHotel" alt=""></a>
+      <a href="https://blackgold-boardgame.net/" target="_blank" rel="noopener"><img src="enlaces/oro-negro-234x60.png" srcset="enlaces/oro-negro-234x60@2x.png 2x" width="234" height="60" data-t-alt="webOro" alt=""></a>
+    </div>
+  </footer>
+</div>
+<dialog id="mesa" class="panel" aria-labelledby="mesa-titulo">
+  <h2 id="mesa-titulo" data-t="local"></h2>
+  <p data-t="localNota"></p>
+  <ol id="filas"></ol>
+  <div class="fila"><button class="boton claro" type="button" id="menos" data-t="quitar"></button><button class="boton claro" type="button" id="mas" data-t="anadir"></button></div>
+  <button class="boton" type="button" id="jugar-local" data-t="empezar"></button>
+  <form method="dialog"><button class="boton claro" data-t="cerrar"></button></form>
+</dialog>
+<dialog id="hoja" class="panel" aria-labelledby="hoja-titulo">
+  <h2 id="hoja-titulo"></h2>
+  <div id="hoja-texto" tabindex="0"></div>
+  <form method="dialog"><button class="boton" data-t="cerrar"></button></form>
+</dialog>
+<div id="aviso" role="alert" hidden></div>
+<script type="module" src="portada.js"></script>
+</body>
+</html>
