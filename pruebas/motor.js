@@ -99,3 +99,32 @@ test('el reloj de la partida: se para en pausa, sobrevive a un reinicio y empiez
   assert.ok(crono() < 100);
   m.parar();
 });
+test('en el turno del ordenador se deja un momento para jugar «Rival atrás», y «Ahora no» lo acorta', async () => {
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Partidas al azar hasta que se ofrezca: con cartas y dados al azar, alguna de las primeras lo hace
+  for (let q = 0; q < 60; q++) {
+    const m = crearMotor({ velocidad: 40, guardado: { texto: null }, emite() {}, cambia() {} });
+    m.nueva(3, [false, true, true, true], ['', '', '', '']);
+    const fin = Date.now() + 4000;
+    while (Date.now() < fin && !m.acabada) {
+      const f = m.foto(0, null);
+      if (f.frena) {
+        assert.ok(f.frena <= 7000 && f.turn !== 0);
+        const antes = m.momento;
+        m.orden(0, { t: 'nouso' });
+        assert.equal(m.foto(0, null).frena, 0);
+        await espera(90); // 1300 ms a 40×, con margen; sin el «ahora no» serían 175
+        assert.notEqual(m.momento, antes);
+        m.parar();
+        return;
+      }
+      if (f.phase === 'pick' && f.turn === 0) for (const s of SITIOS) m.orden(0, { t: 'ir', n: s });
+      else if (f.phase === 'aim' && f.shooter === 0) m.orden(0, { t: 'bola', k: f.aims[0] });
+      else if (f.turn === 0 || f.phase === 'repe') m.orden(0, { t: 'tirar' });
+      else if (f.phase === 'react') m.orden(0, { t: 'resp', v: 0 });
+      await espera(2);
+    }
+    m.parar();
+  }
+  assert.fail('no se ha ofrecido en ninguna partida');
+}, { timeout: 60_000 });

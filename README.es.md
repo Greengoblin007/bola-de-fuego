@@ -11,6 +11,7 @@ Versión en 3D para el navegador, gratuita y no oficial, del juego de mesa *Fire
 - **Sin registro, sin publicidad y sin cookies.** En ordenador y en móvil.
 - **Seis idiomas, seis nombres**: *Bola de Fuego* en español, *Fireball* en inglés, *Boule de Feu* en francés, *Feuerkugel* en alemán, *Palla di Fuoco* en italiano y *Bola de Fogo* en portugués.
 - **Consejos para principiantes** que señalan el sitio justo la primera vez que hace falta. Se activan y desactivan en las reglas.
+- **Las cartas, cuando hacen falta:** un aviso dice cuáles puedes usar en ese momento y qué hacen, en tu turno y en el de los rivales.
 - Música y efectos que toca el propio juego.
 
 ![Una partida en marcha](capturas/partida-es.jpg)

@@ -28,7 +28,9 @@ function creak(){}
 // El reloj de la partida se para mientras no hay nadie conectado
 function corre(){const n=performance.now(),d=n-cronoT;cronoT=n;if(won<0&&!leyendo)crono+=d;return crono}
 // También sin ningún ordenador en la mesa: es quien sigue cuando nadie quiere anular ni repetir
-function bots(){clearTimeout(botT);if(leyendo||won>=0)return;const a=think(),id=gen,ph=phase;if(a)botT=setTimeout(()=>{if(id==gen&&ph==phase)a[1]()},a[0])}
+function bots(){limpia();clearTimeout(botT);if(leyendo||won>=0)return;const a=think(),id=gen,ph=phase;if(a)botT=setTimeout(()=>{if(id==gen&&ph==phase){pasaron();a[1]()}},demora(a[0]))}
+// A quién se le da un momento para pensar si juega una carta en el turno del ordenador
+function atentos(){return men.flatMap((m,i)=>m.on&&!cpu[i]?[i]:[])}
 function snd(n,l){emite('snd',[n,l||0])}
 function grande(j,q,h){emite('grande',[j,q,h])}
 function espera(){return men.some((m,i)=>m.on&&!cpu[i]&&m.hand.includes('repite')&&!pas.has(i))}
@@ -60,6 +62,7 @@ empuja(j){if(!decide().includes(j))return;if(phase=='react')return ask.fake?askR
 const antes=cpu;cpu=cpu.map((v,i)=>i==j);let a;try{a=think()}finally{cpu=antes}if(a)a[1]()},
 /** Lo que pide el jugador j. Todo se comprueba aquí: lo que no toca, no hace nada. */
 orden(j,m){if(!vale(m)||!men[j]||!men[j].on||cpu[j]||won>=0)return;const mio=j==turn,n=men[turn].n;switch(m.t){
+case'nouso':{const o=espero(j);if(o){pasos[j].push(o.k);panel()}return}
 case'tirar':if(phase=='repe')pasa(j);else if(!mio)return;else if(phase=='inicio')sortea();else if(phase=='fin')pass(1);else if(phase=='draw')take();else if(phase=='cave'||phase=='roll'&&n=='C4')tunnel();else if(phase=='roll')play();return;
 case'cueva':if(mio&&phase=='roll'&&cave(n))tunnel();return;
 case'ir':if(mio&&phase=='pick'&&opts.has(m.n))go(m.n);return;
@@ -68,7 +71,7 @@ case'resp':if(phase!='react')return;if(ask.fake){if(j==ask.by)askR(m.v?1:0)}else
 case'carta':{const x=men[j].hand.indexOf(m.c);if(x<0||why(j,m.c))return;let a;if(kind(m.c)[0]=='roba'){const o=prey(j);a=o.includes(m.a)?m.a:o[0]}card(j,x,a)}}},
 /** Lo que puede ver el jugador j: las manos ajenas, solo cuántas cartas son. */
 foto(j,visto){const nuevas=visto==null?acta.length:Math.min(acta.length,lver-visto);
-return{ver:lver,crono:Math.round(corre()),todo:visto==null,acta:nuevas?acta.slice(-nuevas):[],turn,phase,die,msg,gem,gat,bonus,extra,dbl,again,back,rv,src,left,shooter,won,ini,tras,tseq,deck:deck.length,pile:pile.length,aims:phase=='aim'?aims.map(r=>r.k):[],
+return{ver:lver,crono:Math.round(corre()),frena:frenaK&&espero(j)?Math.max(0,Math.round(frenaT-performance.now())):0,todo:visto==null,acta:nuevas?acta.slice(-nuevas):[],turn,phase,die,msg,gem,gat,bonus,extra,dbl,again,back,rv,src,left,shooter,won,ini,tras,tseq,deck:deck.length,pile:pile.length,aims:phase=='aim'?aims.map(r=>r.k):[],
 ask:ask?{by:ask.by,to:ask.to,c:ask.c,t:ask.t,fake:ask.fake,dead:ask.dead,hum:phase=='react'&&!ask.fake&&puedenAnular().includes(j)}:null,paso:phase=='repe'&&pas.has(j),
 men:men.map((m,i)=>({n:m.n,on:m.on,tk:m.tk,tr:m.tr,down:m.down,hand:i==j?m.hand:m.hand.length}))}}};`;
 

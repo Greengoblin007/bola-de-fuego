@@ -27,7 +27,7 @@ export default {
   ],
   [
    "Las cartas",
-   "Empiezas con una y puedes tener hasta 4. Las tuyas están siempre a la vista encima del mazo: púlsalas para verlas en grande y jugar una. Solo brillan las que valen en ese momento."
+   "Empiezas con una y puedes tener hasta 4. Están siempre a la vista encima del mazo y brillan las que valen en ese momento. Cuando una te puede servir, sale un aviso para usarla. Pulsa cualquiera para ver qué hace y cuándo se juega."
   ]
  ],
  "en": [
@@ -57,7 +57,7 @@ export default {
   ],
   [
    "The cards",
-   "You start with one and can hold up to 4. Yours are always in sight above the deck: press them to see them full size and play one. Only those you can use right now glow."
+   "You start with one and can hold up to 4. They are always in sight above the deck, and those you can use right now glow. When one could help you, a box offers to use it. Press any card to see what it does and when it is played."
   ]
  ],
  "fr": [
@@ -87,7 +87,7 @@ export default {
   ],
   [
    "Les cartes",
-   "Tu commences avec une carte et peux en avoir jusqu’à 4. Les tiennes sont toujours visibles au-dessus de la pioche : appuie dessus pour les voir en grand et en jouer une. Seules celles qui sont jouables à ce moment-là brillent."
+   "Tu commences avec une carte et peux en avoir jusqu’à 4. Elles restent visibles au-dessus de la pioche et celles qui sont jouables brillent. Quand l’une peut te servir, un message te propose de la jouer. Appuie sur une carte pour voir son effet et quand elle se joue."
   ]
  ],
  "de": [
@@ -117,7 +117,7 @@ export default {
   ],
   [
    "Die Karten",
-   "Du beginnst mit einer Karte und kannst bis zu 4 haben. Deine liegen immer sichtbar über dem Stapel: Tippe sie an, um sie groß zu sehen und eine zu spielen. Nur die gerade spielbaren leuchten."
+   "Du beginnst mit einer Karte und kannst bis zu 4 haben. Sie liegen immer sichtbar über dem Stapel, und die gerade spielbaren leuchten. Kann dir eine nützen, erscheint ein Hinweis. Tippe eine Karte an, um zu sehen, was sie bewirkt und wann man sie spielt."
   ]
  ],
  "it": [
@@ -147,7 +147,7 @@ export default {
   ],
   [
    "Le carte",
-   "Cominci con una e puoi averne fino a 4. Le tue sono sempre in vista sopra il mazzo: premile per vederle in grande e giocarne una. Brillano solo quelle valide in quel momento."
+   "Cominci con una e puoi averne fino a 4. Sono sempre in vista sopra il mazzo e brillano quelle valide in quel momento. Quando una può servirti, un avviso ti propone di usarla. Premi una carta per vedere che cosa fa e quando si gioca."
   ]
  ],
  "pt": [
@@ -177,7 +177,7 @@ export default {
   ],
   [
    "As cartas",
-   "Começas com uma e podes ter até 4. As tuas estão sempre à vista por cima do baralho: carrega nelas para as ver em grande e jogar uma. Só brilham as que valem nesse momento."
+   "Começas com uma e podes ter até 4. Estão sempre à vista por cima do baralho e brilham as que valem nesse momento. Quando uma te pode servir, aparece um aviso para a usar. Carrega em qualquer uma para ver o que faz e quando se joga."
   ]
  ]
 };

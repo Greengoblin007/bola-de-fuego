@@ -220,7 +220,7 @@ function sentar(ctx, ws, s, nombre, token) {
   repartir(s);
 }
 
-const DE_PARTIDA = ['tirar', 'cueva', 'ir', 'bola', 'resp', 'carta'];
+const DE_PARTIDA = ['tirar', 'cueva', 'ir', 'bola', 'resp', 'carta', 'nouso'];
 
 function recibir(ctx, ws, m) {
   const mal = (error) => enviar(ws, { t: 'error', error });
