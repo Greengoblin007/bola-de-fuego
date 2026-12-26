@@ -207,7 +207,7 @@ const HOJAS = {
   creditos: () => [
     [t('cJuego'), t('pie')], [t('cRelieve'), t('cRelieveT'), 'printables.com', 'https://www.printables.com/model/1697327-fireball-island-board-scan'],
     [t('cFiguras'), t('cFigurasT'), 'thingiverse.com', 'https://www.thingiverse.com/thing:7128585'], [t('cPuentes'), t('cPuentesT'), 'thingiverse.com', 'https://www.thingiverse.com/thing:3891197'],
-    [t('cSonido'), t('cSonidoT')], [t('cLetras'), t('cLetrasT')],
+    [t('cCartas'), t('cCartasT')], [t('cSonido'), t('cSonidoT')], [t('cLetras'), t('cLetrasT')],
   ].flatMap(([a, b, e, h]) => [crea('h3', { textContent: a }), crea('p', {}, b, ...(e ? [' ', enlace(e, h)] : []))]),
   privacidad: () => [crea('ul', {}, ...t('priv').map((x) => crea('li', { textContent: x })))],
 };

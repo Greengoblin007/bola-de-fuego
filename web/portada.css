@@ -120,3 +120,4 @@ footer{grid-area:pie;display:flex;align-items:center;justify-content:space-betwe
 @media(max-width:899px) and (min-width:600px){main{margin-top:74vw}}
 @media(max-width:520px){.webs{grid-template-columns:auto}.webs p{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ascuas{display:none}}
+#hoja-texto:focus-visible{outline:none;box-shadow:none}
